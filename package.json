@@ -1,0 +1,13 @@
+{
+  "name": "zinghub-meme-party",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vietnamese Three.js property board game with meme characters and multiplayer rooms",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check server.cjs && node --check models-detail.js && node --check meme-characters.js && node --check game-ui.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

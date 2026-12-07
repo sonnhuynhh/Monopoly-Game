@@ -1,0 +1,104 @@
+CỜ TỶ PHÚ — THÀNH PHỐ VIỆT NAM
+
+CHẠY GAME
+1. Giải nén toàn bộ thư mục.
+2. Máy chủ cần Node.js 20 trở lên: https://nodejs.org
+3. Chạy CHAY-GAME.bat. Không cần npm install.
+4. Mở http://127.0.0.1:8787 trên máy chủ.
+
+CHƠI CÙNG BẠN BÈ
+- Máy chủ chọn Tạo phòng, điều chỉnh luật rồi mở Phòng chờ.
+- Chia sẻ địa chỉ LAN được in trong cửa sổ máy chủ, ví dụ
+  http://192.168.1.196:8787, và mã ZP-XXXXXXXX.
+- Các máy khác trong cùng Wi-Fi mở địa chỉ LAN đó, chọn Tham gia phòng,
+  nhập mã, chọn nhân vật và bấm Sẵn sàng.
+- Có 8 nhân vật meme 3D và 12 màu sở hữu. Nhân vật và màu chọn riêng.
+- Chọn "Ngẫu nhiên nhân vật", "Random màu" hoặc "Random cả hai".
+- Màu đã có người chọn sẽ bị khóa cho ghế khác; có thể dùng cùng nhân vật.
+- Đổi nhân vật/màu sẽ bỏ sẵn sàng của khách để xác nhận lại trước khi bắt đầu.
+- Chủ phòng có thể thêm bot hoặc thêm người chơi dùng chung máy.
+- Cần ít nhất 2 người/bot; mọi người đã vào ghế phải sẵn sàng.
+- Chỉ chủ phòng bắt đầu ván. Ghế trống có thể giữ trống.
+- Mỗi người tự quyết định mua, xây, dùng thẻ, bán đất và chọn điểm đến
+  trên máy của mình. Chủ phòng xử lý luật và trạng thái ván.
+- Khách ngắt kết nối: bot tiếp tục ghế đó trong ván hiện tại.
+- Chủ phòng rời hoặc đóng trang: ván dừng; không chuyển chủ phòng
+  và không khôi phục ván sau khi tải lại trang.
+- Nếu Windows hỏi về mạng riêng khi mở máy chủ, cho phép Node.js
+  truy cập mạng riêng để các máy cùng Wi-Fi kết nối.
+
+CHƠI QUA INTERNET
+- Có thể chạy server.cjs trên máy chủ Node.js công khai rồi cho mọi người
+  dùng cùng URL. Máy chủ cần cho phép kết nối SSE lâu dài.
+- Nếu dùng reverse proxy, tắt buffering cho /api/events.
+- Bản HTML có kết nối PeerJS dự phòng khi mở trên hosting tĩnh;
+  kết nối này phụ thuộc dịch vụ PeerJS và điều kiện mạng/NAT.
+- Luồng đã kiểm thử là máy chủ HTTP/SSE kèm theo. Không có dịch vụ
+  máy chủ công khai được triển khai sẵn trong gói này.
+
+CHƠI MỘT MÌNH
+- Bấm Chơi ngay với Bot. Có thể mở index.html trực tiếp để chơi cục bộ.
+- Giữ nguyên thư mục vendor bên cạnh index.html.
+- Thư viện đồ họa, giao diện và PeerJS được đính kèm; dùng font hệ thống,
+  không chờ tải font từ Google khi mở game.
+
+ĐIỀU KHIỂN & LUẬT
+- ĐỔ hoặc Space: tung 2 xúc xắc khi đến lượt.
+- Kéo bàn cờ để xoay; cuộn chuột để phóng to/thu nhỏ.
+- Bấm một ô để xem chủ sở hữu, giá và tiền thuê.
+- Mọi bảng quyết định có số dư ghim ở đầu. Số dư M có tối đa 3 chữ số
+  thập phân để giữ chính xác đến đơn vị K, ví dụ 2.375M = 2375K.
+- Khi chọn ô đi tới/lễ hội, bảng nằm cạnh map trên máy tính hoặc dưới map
+  trên điện thoại. Map tự thu vừa phần còn lại; có thể bấm ô hoặc chọn danh sách.
+- GO trả một lần lương mỗi lần đi qua, kể cả dừng đúng ô.
+- Thành phố: mua đất và tối đa 3 cấp xây dựng khi mua; quay lại ô
+  của mình để nâng thêm một cấp, cấp 4 là kỳ quan không bị mua lại.
+- Độc quyền nhóm màu nhân đôi tiền thuê thành phố trong nhóm.
+- Lễ hội tăng tiền thuê x2, tối đa x4. Bến xe cho chọn điểm đến.
+- Côn Đảo giữ tối đa 3 lượt; đổ đôi, nộp 200K hoặc dùng thẻ để thoát.
+- Ba lần đổ đôi liên tiếp đưa người chơi ra Côn Đảo.
+- Thiếu tiền: bán tài sản với 70% tổng tiền đầu tư hoặc chấp nhận
+  phá sản. Chủ nợ chỉ nhận phần người trả thanh toán được.
+- Thắng khi đối thủ phá sản, đạt điều kiện độc quyền được bật,
+  hoặc dẫn đầu tổng tài sản khi hết số vòng đã cài.
+- Tiền trong game là điểm mô phỏng, không có nạp/rút hay thanh toán.
+
+BẢN ĐỒ & ĐỒ HỌA
+- Bấm "Khám phá mô hình 3D" tại sảnh, hoặc bấm một ô rồi chọn
+  "Xem công trình 3D" để xoay và phóng to mô hình thực tế của game.
+- Có thể đổi địa điểm, cấp xây dựng và màu sở hữu trong trình xem.
+- Mọi nhà, kỳ quan, biểu tượng thành phố và cảnh du lịch đều mang
+  đậm màu người sở hữu trong 12 màu đã chọn tại phòng chờ.
+- Thân, mái, cây, địa hình và chi tiết trang trí dùng các sắc độ cùng
+  màu sở hữu; cửa và viền sáng/tối giúp giữ rõ hình khối.
+- Ô đất/du lịch chưa có chủ để trống hoàn toàn, chỉ còn tên ô và giá mua.
+  Khi mua mới hiện mô hình theo màu chủ; mất quyền sở hữu sẽ xóa mô hình.
+  Các ô chức năng GO, Côn Đảo, Lễ Hội, Bến Xe vẫn giữ mô hình riêng.
+- Bản nâng cấp chi tiết có hơn 2.500 thành phần hình học, gồm mái cong
+  bốn phía, gờ ngói, đầu đao, lan can, bậc thang, cửa có khung, cửa kính,
+  dầm cầu, sườn mái nhà ga, thân xe/bánh xe, tàu thuyền và lá dừa.
+- Các mesh tĩnh được gộp theo vật liệu để giảm số lệnh vẽ.
+- Có các mẫu biếm họa 3D vui nhộn: Hà Nhân, Jensen Huang, Elon Musk,
+  Nguyễn Phương Hằng, Đàm Vĩnh Long, Mèo Meme, Capybara Chill và Doge.
+- "Đàm Vĩnh Long" là nhân vật chế sân khấu theo Đàm Vĩnh Hưng,
+  theo lựa chọn người dùng. Các mẫu là hoạt hình meme, không phải chân dung tả thực.
+- Bấm "Xem bộ nhân vật meme" để xem và xoay từng mẫu, đổi màu trang phục/đế.
+- Camera đẳng cự tạo bàn cờ hình thoi rộng; ô cờ có cạnh bo nổi 3D.
+- Bàn cờ 32 ô lấy cảm hứng từ ảnh tham chiếu người dùng cung cấp.
+- Công trình là mô hình hình học dựng bằng mã: Chùa Một Cột,
+  Landmark 81, Cầu Rồng, phố cổ Hội An, Tòa Thánh Tây Ninh,
+  nhà rông, ga Đà Lạt, cảng Hải Phòng, tháp Chăm và thắng cảnh biển.
+- Đây là bản mô phỏng cộng đồng; không sử dụng mô hình, texture
+  hay máy chủ gốc của ZingPlay và không phải bản sao đồ họa nguyên gốc.
+
+THÀNH PHẦN
+- index.html: game và giao diện.
+- models-detail.js: thư viện model 3D chi tiết, vật liệu và trình xem.
+- meme-characters.js: 8 model meme, 12 màu, random và ảnh xem trước 3D.
+- game-ui.js / game-upgrades.css: phòng chờ, vùng quyết định, số dư và bố cục map.
+- server.cjs: máy chủ phòng, không có thư viện npm phụ thuộc.
+- vendor/: Three.js r128, Tailwind CSS 3.4.17, PeerJS 1.5.4.
+- CHAY-GAME.bat: khởi chạy trên Windows.
+
+Bản gốc được giữ trong index.before-city-update.html nếu game được
+cập nhật trực tiếp vào thư mục người dùng đã cung cấp.

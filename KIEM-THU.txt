@@ -1,0 +1,84 @@
+KIỂM THỬ BẢN SỬA — 05/12/2026
+
+Môi trường: Microsoft Edge headless, Playwright, Node.js 24.
+Máy chủ HTTP/SSE kèm theo; hai phiên trình duyệt độc lập trên cùng máy.
+
+NHÂN VẬT MEME VÀ MÀU PHÒNG CHỜ
+- Kiểm tra 8 model có ID, hình học/phụ kiện riêng và màu trang phục/đế đúng.
+- Phòng chờ có 12 màu; nhân vật và màu chọn độc lập, có random từng phần/cả hai.
+- Hai người dùng cùng nhân vật vẫn có màu khác nhau, không được chiếm màu đã chọn.
+- Chọn/random được chủ phòng xử lý và đồng bộ; thay đổi bỏ sẵn sàng của khách.
+- Nhân vật, colorId, màu đế quân và màu công trình giữ đúng khi vào ván qua mạng.
+
+POPUP KHÔNG CHE Ô
+- Kiểm tra ở 1440x950, 375x812 và 844x390.
+- Toàn bộ 31 ô đích Bến Xe đều nằm trong canvas và nhận được thao tác chọn.
+- Panel và canvas không giao nhau về diện tích.
+- Dùng thao tác chạm trong phiên trình duyệt mobile để chọn ô từ máy khách.
+- Đóng model viewer khi cần quyết định; popup phục hồi về vị trí đúng khi về sảnh.
+
+SỐ DƯ TRONG BẢNG QUYẾT ĐỊNH
+- Số dư ghim đầu panel khi chọn ô/mua đất/ra quyết định; giữ chính xác đến K.
+- Số dư cập nhật theo dữ liệu ván, gồm máy khách; đối chiếu 2.375M và 9.876M.
+- Inspector và model viewer hiện số tiền của người chơi trên thiết bị đó.
+- Thao tác chọn ô từ điện thoại -> popup mua đất -> mua cấp 2 -> công trình
+  mang màu riêng của người mua đã qua kiểm thử.
+
+MÀU NGƯỜI SỞ HỮU
+- 23 mô hình thành phố/du lịch × 4 chủ sở hữu: toàn bộ material
+  mang đúng tông màu người chơi, không giữ mảng màu thực tế lạc tông.
+- Các cấp đất/cờ, nhà 1, biệt thự 2, khách sạn 3 đều có màu sở hữu.
+- Kỳ quan cấp 4 và biểu tượng nhỏ bên cạnh nhà cũng được sơn đồng bộ.
+- Đổi chủ đổi màu; mất quyền sở hữu xóa toàn bộ mô hình trên ô.
+- Tô màu một mô hình không làm biến đổi mô hình của chủ khác hoặc
+  prefab dùng chung hoặc các ô chưa có chủ.
+- Điều khiển chọn màu hoạt động cho cả kỳ quan và cảnh du lịch.
+- Màu trên máy khách đúng sau khi mua nhà và biểu tượng qua mạng.
+- Kiểm tra bốn màu trên bàn cờ 1440px và màn hình điện thoại 375px.
+
+Ô CHƯA SỞ HỮU ĐỂ TRỐNG
+- Cả 23 ô đất/du lịch đều không có model khi bắt đầu ván.
+- Mua đất/du lịch mới hiện mô hình theo màu người sở hữu.
+- Mất quyền sở hữu xóa model, đế, cờ và cả vòng hiệu ứng lễ hội.
+- Các ô chức năng vẫn giữ mô hình; tên ô và giá mua vẫn hiển thị.
+- Trình xem chọn "Chưa sở hữu" hiển thị trống.
+
+NÂNG CẤP MODEL THREE.JS CHI TIẾT
+- Có 23 cảnh thành phố/du lịch và 7 loại mô hình ô chức năng.
+- Các công trình được dựng khi có chủ và gộp theo vật liệu.
+- Kiểm tra cận cảnh 19 địa điểm, đổi cấp nhà, đổi màu, xoay,
+  phóng to, đặt lại góc nhìn và đóng bằng Escape/trả lại focus.
+- Kiểm tra bộ nhân vật meme 3D với trang phục, tóc và phụ kiện.
+- Kiểm tra trình xem trên màn hình 375px, game 375x812 và 844x390.
+- Kiểm thử lại vào phòng, sẵn sàng, tung xúc xắc từ máy khách,
+  mua cấp 2, chọn lễ hội, chặn sai lượt và kết thúc ván đồng bộ.
+- Kiểm tra thoát khi xúc xắc đang chạy rồi mở lại game với cache model.
+
+ĐÃ QUA
+- Bàn cờ 32 ô mở bình thường, không có lỗi JavaScript.
+- Tạo phòng, tham gia, chọn nhân vật và sẵn sàng giữa hai phiên trình duyệt.
+- Ghế người chơi vẫn đúng khi có bot/ghế trống trước ghế người từ xa.
+- Đổ xúc xắc từ máy khách -> di chuyển -> chọn mua/bỏ qua -> chuyển lượt.
+- Khách tự chọn và mua công trình cấp 2; tiền và quyền sở hữu đồng bộ.
+- Khách tự chọn ô lễ hội, trạng thái tiền thuê đồng bộ.
+- Từ chối thao tác lựa chọn cũ và phím Space ngoài lượt.
+- Từ chối vào ván đã bắt đầu, mã sai định dạng và phòng không tồn tại.
+- Không tạo bản chơi offline thay cho phòng không kết nối được.
+- Màn hình kết thúc ván đồng bộ, không cho khách tự khởi động lại ván online.
+- Khách ngắt kết nối: bot giữ ghế, chủ phòng tiếp tục được.
+- GO trả lương một lần; tính đủ chi phí đất và công trình.
+- Không mua chồng lên ô người khác; độc quyền màu tăng tiền thuê.
+- Nợ không thu được không cộng thành tiền cho chủ nợ.
+- Thanh lý trả 70% giá đầu tư, thuế 0% không trừ phí tối thiểu.
+- Xây kỳ quan, ba đôi liên tiếp ra đảo, đổ đôi thoát đảo.
+- Đếm vòng đúng khi người ở ghế số 0 đã phá sản.
+- Thoát về sảnh khi xúc xắc đang chạy rồi mở ván mới.
+- Ba ván bốn bot tự chơi đến kết thúc; không kẹt lượt.
+- Màn hình 1440x900, 375x812 và 844x390; không tràn ngang.
+- Chế độ giảm chuyển động trên điện thoại.
+
+GIỚI HẠN KIỂM THỬ
+- Chưa kiểm thử trên hai thiết bị vật lý hoặc hai mạng Internet khác nhau.
+- Chưa kiểm thử dịch vụ PeerJS dự phòng qua các kiểu NAT/firewall.
+- Không có chuyển chủ phòng, tài khoản, lưu ván hay quay lại ghế sau reload.
+- Mô hình hình học lấy cảm hứng từ ảnh, không phải tài sản đồ họa gốc ZingPlay.

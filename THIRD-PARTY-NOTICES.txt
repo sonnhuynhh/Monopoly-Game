@@ -1,0 +1,16 @@
+Bundled JavaScript libraries retain their original copyright/license notices.
+
+Three.js r128 — MIT license
+https://github.com/mrdoob/three.js/tree/r128
+Downloaded from https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+
+Tailwind CSS 3.4.17 browser runtime — MIT license
+https://github.com/tailwindlabs/tailwindcss/tree/v3.4.17
+Downloaded from https://cdn.tailwindcss.com/3.4.17
+
+PeerJS 1.5.4 — MIT license
+https://github.com/peers/peerjs/tree/v1.5.4
+Downloaded from https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js
+
+The font stack uses Inter if installed, then system fonts. No remote font request is required.
+The meme characters are original procedural caricatures; no downloaded face/model assets are bundled.

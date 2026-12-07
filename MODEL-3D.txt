@@ -1,0 +1,55 @@
+THƯ VIỆN MODEL THREE.JS
+
+models-detail.js dùng trực tiếp Three.js r128 kèm trong vendor/.
+Không cần Blender, file GLB, ảnh dựng sẵn hay dịch vụ tải model.
+
+NHÂN VẬT MEME (meme-characters.js)
+- Hà Nhân, Jensen Huang, Elon Musk, Nguyễn Phương Hằng, Đàm Vĩnh Long,
+  Mèo Meme, Capybara Chill, Doge. Mỗi mẫu có kiểu tóc, nét mặt, phụ kiện riêng.
+- Các mẫu biếm họa được tạo bằng geometry và tái sử dụng qua cache.
+- PLAYER_COLORS là bảng 12 màu độc lập với CHARACTER_ROSTER.
+- Màu được lưu bằng colorId trong ghế, config ván và trạng thái mạng.
+- Ảnh xem trước phòng chờ được render từ chính model 3D trong game.
+
+GIAO DIỆN QUYẾT ĐỊNH (game-ui.js / game-upgrades.css)
+- Panel quyết định có vùng riêng; không đè lên phần canvas của map.
+- ResizeObserver thu camera và canvas theo vùng map còn lại.
+- Khi chọn ô, popup/inspector/preview không được chặn thao tác chọn.
+- Số dư chính xác ghim đầu panel, đồng thời có trong inspector và model viewer.
+
+CÁC NHÓM HÀM CHÍNH
+- city(): chọn model riêng theo tên thành phố.
+- buildingCluster(): đất/cờ, nhà cấp 1, biệt thự cấp 2, khách sạn cấp 3.
+- special(): GO, Côn Đảo, lễ hội, bến xe, cơ hội, thuế và mini-game.
+- roof(), hipRoof(): mái ngói và mái cong bốn phía có gờ nổi.
+- facade(), windowPane(): mặt đứng và cửa có khung/cánh chia ô.
+- archWall(): tường cổng có lỗ vòm thật trong hình học.
+- palm(), pine(), rock(), boat(): cây, đá và thuyền.
+- mergeStatic(): gộp mesh tĩnh theo vật liệu trong từng model.
+- cached(): tái sử dụng hình học model qua các lần mua/nâng cấp.
+- ownerPalette(), ownedPaint(), paintOwned(): bộ sơn theo màu chủ sở hữu
+  cho toàn bộ nhà, kỳ quan, biểu tượng thành phố và cảnh du lịch.
+- showCityModel(): trình xem model tương tác trong game.
+
+Model và bảng màu nằm trong mã JavaScript, có thể chỉnh riêng từng
+thành phố. Các tháp, mái, lan can, sườn kính, cột, lá cây, bánh xe
+và vật trang trí đều được tạo bằng geometry của Three.js.
+
+MÀU QUYỀN SỞ HỮU
+- Toàn bộ mô hình dùng các sắc độ của cùng một màu người chơi.
+- Kể cả cây, mặt nước, đá và mái ngói cũng theo màu chủ sở hữu.
+- Trạng thái chưa sở hữu không có mô hình, đế, cờ hay vòng hiệu ứng.
+  Chỉ sau khi mua mới hiện công trình theo màu chủ sở hữu.
+- Material sơn được gán lên mesh bản sao, không thay đổi prefab chung.
+  Nhờ vậy đổi chủ, phá sản hoặc nhiều người dùng cùng loại model
+  không làm màu bị lan sang công trình của người khác.
+- Trình xem cho phép chọn màu cả với biểu tượng và kỳ quan.
+
+THAO TÁC
+- Từ sảnh: Khám phá mô hình 3D.
+- Trong ván: bấm ô -> Xem công trình 3D.
+- Kéo để xoay, cuộn để zoom, hoặc dùng các nút xoay/thu/phóng.
+- Có thể mở trực tiếp URL /?model=31 để xem Chùa Một Cột.
+
+Các model là bản dựng mới theo phong cách ảnh tham chiếu, không
+phải dữ liệu model, texture hay mã nguồn nguyên gốc của ZingPlay.
